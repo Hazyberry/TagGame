@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapis tagów</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>Zapis tagów</h2>
+<p>Adres gry (HTTPS): <input id="base" style="width:100%; font:inherit; padding:8px"></p>
+<p>W Chrome na Androidzie naciśnij przycisk, potem przyłóż tag. Na innych telefonach przepisz adres aplikacją typu NFC Tools.</p>
+<p id="msg" aria-live="polite"></p>
+<ol id="log"></ol>
+<script src="js/cards.js"></script>
+<script>
+const base = document.getElementById('base'), msg = document.getElementById('msg');
+base.value = new URL('index.html', location.href).href;
+let pending;
+const rows = [{ start: true }, ...CARDS].map(c => {
+  const li = document.createElement('li'), b = document.createElement('button'), url = document.createElement('small');
+  const label = c.start ? 'START (wejście do gry)' : `${c.n}. ${c.frag}`;
+  b.textContent = `Zapisz ${label}`;
+  url.style.display = 'block';
+  url.style.wordBreak = 'break-all';
+  const link = () => (c.start ? base.value : `${base.value}?c=${c.code}`);
+  b.onclick = async () => {
+    if (!('NDEFReader' in window)) { msg.textContent = 'Ta przeglądarka nie zapisuje tagów.'; return; }
+    pending?.abort();
+    pending = new AbortController();
+    msg.textContent = `Przyłóż tag: ${label}…`;
+    try {
+      await new NDEFReader().write({ records: [{ recordType: 'url', data: link() }] }, { signal: pending.signal });
+      msg.textContent = `Zapisano: ${label}.`;
+    } catch (e) {
+      if (e.name !== 'AbortError') msg.textContent = 'Błąd: ' + e.message;
+    }
+  };
+  li.append(b, url);
+  document.getElementById('log').append(li);
+  return () => { url.textContent = link(); };
+});
+const update = () => rows.forEach(f => f());
+base.oninput = update;
+update();
+</script>
+</body>
+</html>

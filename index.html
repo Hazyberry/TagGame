@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakujący kod</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="prev" aria-label="Poprzednie zadanie">‹</button>
+  <b id="title"></b>
+  <button id="next" aria-label="Następne zadanie">›</button>
+</header>
+<p id="goal"></p>
+<p id="example"></p>
+<pre id="code"></pre>
+<p id="msg" aria-live="polite"></p>
+<div id="actions"></div>
+<div id="cards"></div>
+<footer>
+  <button id="nfc">Włącz skaner NFC</button>
+  <label><input type="checkbox" id="test"> pokaż karty na ekranie (bez tagów)</label>
+</footer>
+<script src="js/cards.js"></script>
+<script src="js/run.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

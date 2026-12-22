@@ -1,0 +1,22 @@
+// 19 kart z fragmentami kodu. code trafia do adresu zapisanego na tagu: ?c=<code>
+globalThis.CARDS = [
+  { n: 1,  frag: '+',        desc: 'dodawanie',          code: 'r4Xq', color: '#38b6ff' },
+  { n: 2,  frag: '-',        desc: 'odejmowanie',        code: 'm9Tz', color: '#38b6ff' },
+  { n: 3,  frag: '*',        desc: 'mnożenie',           code: 'x2Wb', color: '#38b6ff' },
+  { n: 4,  frag: '%',        desc: 'reszta z dzielenia', code: 'd7Lk', color: '#38b6ff' },
+  { n: 5,  frag: '<',        desc: 'mniejsze',           code: 's5Hn', color: '#ffb020' },
+  { n: 6,  frag: '<=',       desc: 'mniejsze lub równe', code: 'i3Vc', color: '#ffb020' },
+  { n: 7,  frag: '>',        desc: 'większe',            code: 'e8Gp', color: '#ffb020' },
+  { n: 8,  frag: '>=',       desc: 'większe lub równe',  code: 'w6Qy', color: '#ffb020' },
+  { n: 9,  frag: '==',       desc: 'równe',              code: 'z1Fj', color: '#ffb020' },
+  { n: 10, frag: '!=',       desc: 'różne',              code: 'n0Ru', color: '#ffb020' },
+  { n: 11, frag: '&&',       desc: 'i (oba warunki)',    code: 'k4Mb', color: '#b07cff' },
+  { n: 12, frag: '||',       desc: 'lub (któryś)',       code: 't8Ds', color: '#b07cff' },
+  { n: 13, frag: '0',        desc: 'zero',               code: 'f2Ya', color: '#3ecf7a' },
+  { n: 14, frag: '1',        desc: 'jeden',              code: 'b7Kw', color: '#3ecf7a' },
+  { n: 15, frag: 'break',    desc: 'przerwij pętlę',     code: 'a3Pe', color: '#ff5d73' },
+  { n: 16, frag: 'continue', desc: 'następny obrót',     code: 'l9Cn', color: '#ff5d73' },
+  { n: 17, frag: 'while',    desc: 'powtarzaj, DOPÓKI warunek jest prawdą', code: 'g5Sx', color: '#2fd6c3' },
+  { n: 18, frag: 'until',    desc: 'powtarzaj, AŻ warunek stanie się prawdą', code: 'h2Vq', color: '#2fd6c3' },
+  { n: 19, frag: 'if',       desc: 'wykonaj RAZ, jeśli warunek jest prawdą', code: 'j8Zt', color: '#2fd6c3' },
+];

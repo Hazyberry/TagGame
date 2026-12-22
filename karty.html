@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl"><meta charset="utf-8"><title>Karty do druku — Brakujący kod</title>
+<style>
+@page { size: A4; margin: 8mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: ui-monospace, Consolas, monospace; }
+p { margin: 8px; font-family: sans-serif; }
+.sheet { display: flex; flex-wrap: wrap; gap: 1mm; width: 192mm; margin: 0 auto; }
+.card { width: 63mm; height: 88mm; break-inside: avoid; background: #101723; color: #fff; border: 3mm solid var(--c); border-radius: 4mm; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4mm; }
+.card small { align-self: flex-start; font-size: 14pt; color: var(--c); }
+.card b { font-size: 60pt; color: var(--c); }
+.card b.long { font-size: 26pt; }
+.card span { font: 12pt sans-serif; text-align: center; }
+@media print { p { display: none; } }
+</style>
+<p>Wydrukuj w skali 100% (Ctrl+P). Na odwrocie każdej karty przyklej tag z tym samym numerem.</p>
+<div class="sheet">
+<div class="card" style="--c:#38b6ff"><small>1</small><b class="">+</b><span>dodawanie</span></div>
+<div class="card" style="--c:#38b6ff"><small>2</small><b class="">-</b><span>odejmowanie</span></div>
+<div class="card" style="--c:#38b6ff"><small>3</small><b class="">*</b><span>mnożenie</span></div>
+<div class="card" style="--c:#38b6ff"><small>4</small><b class="">%</b><span>reszta z dzielenia</span></div>
+<div class="card" style="--c:#ffb020"><small>5</small><b class="">&lt;</b><span>mniejsze</span></div>
+<div class="card" style="--c:#ffb020"><small>6</small><b class="">&lt;=</b><span>mniejsze lub równe</span></div>
+<div class="card" style="--c:#ffb020"><small>7</small><b class="">&gt;</b><span>większe</span></div>
+<div class="card" style="--c:#ffb020"><small>8</small><b class="">&gt;=</b><span>większe lub równe</span></div>
+<div class="card" style="--c:#ffb020"><small>9</small><b class="">==</b><span>równe</span></div>
+<div class="card" style="--c:#ffb020"><small>10</small><b class="">!=</b><span>różne</span></div>
+<div class="card" style="--c:#b07cff"><small>11</small><b class="">&amp;&amp;</b><span>i (oba warunki)</span></div>
+<div class="card" style="--c:#b07cff"><small>12</small><b class="">||</b><span>lub (któryś)</span></div>
+<div class="card" style="--c:#3ecf7a"><small>13</small><b class="">0</b><span>zero</span></div>
+<div class="card" style="--c:#3ecf7a"><small>14</small><b class="">1</b><span>jeden</span></div>
+<div class="card" style="--c:#ff5d73"><small>15</small><b class="long">break</b><span>przerwij pętlę</span></div>
+<div class="card" style="--c:#ff5d73"><small>16</small><b class="long">continue</b><span>następny obrót</span></div>
+<div class="card" style="--c:#2fd6c3"><small>17</small><b class="long">while</b><span>powtarzaj, DOPÓKI warunek jest prawdą</span></div>
+<div class="card" style="--c:#2fd6c3"><small>18</small><b class="long">until</b><span>powtarzaj, AŻ warunek stanie się prawdą</span></div>
+<div class="card" style="--c:#2fd6c3"><small>19</small><b class="">if</b><span>wykonaj RAZ, jeśli warunek jest prawdą</span></div>
+</div></html>

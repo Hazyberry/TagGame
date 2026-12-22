@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 460px; padding: 12px 14px 24px; background: #101723; color: #eef3fa; font: 17px/1.4 system-ui, sans-serif; }
+button { font: inherit; color: inherit; background: #1d2a3f; border: 1px solid #35496a; border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+header { display: flex; justify-content: space-between; align-items: center; }
+#goal { font-size: 19px; font-weight: 600; margin: 18px 0 6px; }
+#example { color: #8ea3c0; font: 14px/1.5 ui-monospace, Consolas, monospace; margin: 0 0 12px; white-space: pre-line; }
+pre { background: #070b12; border: 1px solid #23344f; border-radius: 12px; padding: 14px 12px; font: 15px/1.7 ui-monospace, Consolas, monospace; overflow-x: auto; }
+.blank { display: inline-block; min-width: 3.5ch; text-align: center; border: 2px dashed #38d6ff; border-radius: 6px; color: #38d6ff; padding: 0 4px; }
+.blank.ok { border: 2px solid #3ecf7a; color: #3ecf7a; }
+.blank.bad { border: 2px solid #ff5d73; color: #ff5d73; }
+#msg { text-align: center; font-weight: 600; min-height: 48px; color: #ffd24a; white-space: pre-line; }
+#actions { display: flex; justify-content: center; }
+#actions button { background: #ffd24a; color: #101723; border-color: #ffd24a; font-weight: 700; }
+#cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
+#cards button { font: 700 16px ui-monospace, Consolas, monospace; padding: 12px 2px; border-top: 4px solid var(--c); }
+footer { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; align-items: center; font-size: 14px; color: #8ea3c0; }
