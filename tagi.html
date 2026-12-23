@@ -17,13 +17,14 @@
 const base = document.getElementById('base'), msg = document.getElementById('msg');
 base.value = new URL('index.html', location.href).href;
 let pending;
-const rows = [{ start: true }, ...CARDS].map(c => {
+const FB = { title: 'link do Facebooka', url: 'https://www.facebook.com/profile.php?id=61594304912661' };
+const rows = [{ start: true }, ...CARDS, FB].map(c => {
   const li = document.createElement('li'), b = document.createElement('button'), url = document.createElement('small');
-  const label = c.start ? 'START (wejście do gry)' : `${c.n}. ${c.frag}`;
+  const label = c.title || (c.start ? 'START (wejście do gry)' : `${c.n}. ${c.frag}`);
   b.textContent = `Zapisz ${label}`;
   url.style.display = 'block';
   url.style.wordBreak = 'break-all';
-  const link = () => (c.start ? base.value : `${base.value}?c=${c.code}`);
+  const link = () => c.url || (c.start ? base.value : `${base.value}?c=${c.code}`);
   b.onclick = async () => {
     if (!('NDEFReader' in window)) { msg.textContent = 'Ta przeglądarka nie zapisuje tagów.'; return; }
     pending?.abort();
