@@ -11,6 +11,4 @@ pre { background: #070b12; border: 1px solid #23344f; border-radius: 12px; paddi
 #msg { text-align: center; font-weight: 600; min-height: 48px; color: #ffd24a; white-space: pre-line; }
 #actions { display: flex; justify-content: center; }
 #actions button { background: #ffd24a; color: #101723; border-color: #ffd24a; font-weight: 700; }
-#cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
-#cards button { font: 700 16px ui-monospace, Consolas, monospace; padding: 12px 2px; border-top: 4px solid var(--c); }
 footer { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; align-items: center; font-size: 14px; color: #8ea3c0; }

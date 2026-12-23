@@ -5,7 +5,7 @@
   const LIVES = 3;
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-  const state = { index: 0, tries: 0, card: 0, solved: {}, test: false, ...load() };
+  const state = { index: 0, tries: 0, card: 0, solved: {}, ...load() };
   const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
   const call = (p, args) => `${p.task}(${args.map(show).join(', ')})`;
@@ -52,14 +52,6 @@
       $('actions').append(b);
     }
 
-    $('cards').replaceChildren(...(state.test ? CARDS.map(c => {
-      const b = document.createElement('button');
-      b.textContent = c.frag;
-      b.title = `${c.n}. ${c.desc}`;
-      b.style.setProperty('--c', c.color);
-      b.onclick = () => scan(c.n);
-      return b;
-    }) : []));
   }
 
   function scan(card) {
@@ -88,22 +80,30 @@
     if (card) scan(card.n);
   }
 
-  $('nfc').onclick = async () => {
-    if (!('NDEFReader' in window)) { $('msg').textContent = 'Ta przeglądarka nie czyta NFC na stronie (potrzebny Chrome na Androidzie).'; return; }
+  // Skaner włącza się sam. Przy pierwszej wizycie Chrome wymaga dotknięcia ekranu i zgody.
+  let scanning = false, starting = false;
+  async function startScanner(tapped) {
+    const status = $('nfc');
+    if (!('NDEFReader' in window)) { status.textContent = 'Brak skanera w tej przeglądarce (potrzebny Chrome na Androidzie).'; return; }
+    if (scanning || starting) return;
+    starting = true;
     try {
       const reader = new NDEFReader();
-      await reader.scan();
       reader.onreading = e => e.message.records.forEach(r => scanCode(new TextDecoder().decode(r.data)));
-      $('nfc').textContent = 'Skaner NFC włączony';
+      await reader.scan();
+      scanning = true;
+      status.textContent = 'Skaner NFC włączony';
     } catch (err) {
-      $('msg').textContent = 'Nie udało się włączyć NFC: ' + err.message;
+      status.textContent = !tapped ? 'Dotknij ekranu, aby włączyć skaner NFC'
+        : err.name === 'NotAllowedError' ? 'Brak zgody na NFC. Zezwól w ustawieniach strony.'
+        : 'Nie udało się włączyć skanera. Sprawdź, czy NFC w telefonie jest włączone.';
     }
-  };
+    starting = false;
+  }
+  document.addEventListener('click', () => startScanner(true));
+  startScanner(false);
   $('prev').onclick = () => go(state.index - 1);
   $('next').onclick = () => go(state.index + 1);
-  $('test').checked = state.test;
-  $('test').onchange = e => { state.test = e.target.checked; save(); render(); };
-
   render();
   if (new URLSearchParams(location.search).has('c')) {
     const url = location.href;
