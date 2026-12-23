@@ -80,25 +80,36 @@
     if (card) scan(card.n);
   }
 
-  // Skaner włącza się sam. Przy pierwszej wizycie Chrome wymaga dotknięcia ekranu i zgody.
-  let scanning = false, starting = false;
+  // Skaner włącza się sam, gdy zgoda na NFC już jest. Bez niej Chrome czeka na dotknięcie ekranu.
+  let scanning = false, attempt = null;
   async function startScanner(tapped) {
     const status = $('nfc');
     if (!('NDEFReader' in window)) { status.textContent = 'Brak skanera w tej przeglądarce (potrzebny Chrome na Androidzie).'; return; }
-    if (scanning || starting) return;
-    starting = true;
+    if (scanning) return;
+    const askTap = 'DOTKNIJ TUTAJ, aby włączyć skaner NFC';
+    if (!tapped) {
+      let permission;
+      try { permission = (await navigator.permissions.query({ name: 'nfc' })).state; } catch {}
+      if (permission !== 'granted') { if (!attempt) status.textContent = askTap; return; }
+    }
+    attempt?.abort(); // dotknięcie zawsze może ponowić próbę, która utknęła
+    const current = attempt = new AbortController();
+    status.textContent = 'Włączam skaner NFC…';
+    const slow = setTimeout(() => { if (!scanning) status.textContent = askTap; }, 4000);
     try {
       const reader = new NDEFReader();
       reader.onreading = e => e.message.records.forEach(r => scanCode(new TextDecoder().decode(r.data)));
-      await reader.scan();
+      await reader.scan({ signal: current.signal });
       scanning = true;
       status.textContent = 'Skaner NFC włączony';
     } catch (err) {
-      status.textContent = !tapped ? 'Dotknij ekranu, aby włączyć skaner NFC'
+      if (current !== attempt) return; // zastąpiona nowszą próbą
+      status.textContent = !tapped ? askTap
         : err.name === 'NotAllowedError' ? 'Brak zgody na NFC. Zezwól w ustawieniach strony.'
-        : 'Nie udało się włączyć skanera. Sprawdź, czy NFC w telefonie jest włączone.';
+        : `Nie udało się włączyć skanera (${err.name}). Sprawdź, czy NFC w telefonie jest włączone.`;
+    } finally {
+      clearTimeout(slow);
     }
-    starting = false;
   }
   document.addEventListener('click', () => startScanner(true));
   startScanner(false);
